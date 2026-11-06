@@ -1,12 +1,2 @@
-import { Routes, Route, Link, NavLink } from 'react-router-dom';
-import Home from './pages/Home';
-import StandardPackage from './pages/StandardPackage';
-import CustomPackage from './pages/CustomPackage';
-import EventRequest from './pages/EventRequest';
-import Admin from './pages/Admin';
-import CustomerPortal from './pages/CustomerPortal';
-
-function Layout({children}){
-  return <><header className="topbar"><Link className="brand" to="/"><span className="brand-mark">F</span><span>FIELDOPS<small>PAINTBALL VERHUUR</small></span></Link><nav><NavLink to="/">Huren</NavLink><NavLink to="/account">Mijn reservaties</NavLink><NavLink to="/admin">Backoffice</NavLink></nav></header>{children}<footer><b>FieldOps Paintball</b><span>Materiaalverhuur voor groepen en evenementen</span></footer></>;
-}
-export default function App(){return <Layout><Routes><Route path="/" element={<Home/>}/><Route path="/standaard" element={<StandardPackage/>}/><Route path="/zelf-samenstellen" element={<CustomPackage/>}/><Route path="/evenement" element={<EventRequest/>}/><Route path="/account" element={<CustomerPortal/>}/><Route path="/admin" element={<Admin/>}/></Routes></Layout>}
+import{Routes,Route,Link,Navigate}from'react-router-dom';import{StoreProvider}from'./lib/store';import PublicHome from'./pages/PublicHome';import AdminLayout from'./pages/admin/AdminLayout';import Dashboard from'./pages/admin/Dashboard';import Items from'./pages/admin/Items';import Products from'./pages/admin/Products';import Packages from'./pages/admin/Packages';import Rules from'./pages/admin/Rules';
+export default function App(){return <StoreProvider><Routes><Route path="/" element={<PublicHome/>}/><Route path="/admin" element={<AdminLayout/>}><Route index element={<Dashboard/>}/><Route path="items" element={<Items/>}/><Route path="products" element={<Products/>}/><Route path="packages" element={<Packages/>}/><Route path="rules" element={<Rules/>}/></Route><Route path="*" element={<Navigate to="/"/>}/></Routes></StoreProvider>}
