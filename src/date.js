@@ -1,0 +1,1 @@
+export function formatDateBE(value){if(!value)return'—';const d=String(value).slice(0,10).split('-');return d.length===3?`${d[2]}/${d[1]}/${d[0]}`:value}export function addDaysISO(value,days){const d=new Date(value+'T12:00:00');d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)}
