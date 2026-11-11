@@ -1,4 +1,3 @@
-import AudienceField from '../../components/AudienceField';
 import { useState } from 'react';
 import { useStore } from '../../lib/store';
 import { Head } from './Items';
@@ -92,9 +91,13 @@ function ProductForm({ state, items, close, save }) {
     </div>
     {(p.image_small_url || p.image_large_url) && <div className="image-preview-row">{p.image_small_url && <img src={p.image_small_url} alt="Voorbeeld klein"/>}{p.image_large_url && <img src={p.image_large_url} alt="Voorbeeld groot"/>}</div>}
 
-    <h3>Doelgroep</h3>
-    <AudienceField value={p.audience} onChange={v => field('audience',v)} />
-    <p className="muted">Paintball- en luchtberekeningen beheer je centraal onder Intelligentie.</p>
+    <h3>Intelligentie</h3>
+    <p className="muted">Vul alleen waarden in die voor dit product relevant zijn. De rest blijft 0.</p>
+    <div className="three">
+      <label>Paintballs per product<input type="number" min="0" value={p.paintballs_per_unit || 0} onChange={e => field('paintballs_per_unit', +e.target.value)} /><small>Voorbeeld: doos paint = 2000</small></label>
+      <label>Basis shots/lucht<input type="number" min="0" value={p.included_air_shots || 0} onChange={e => field('included_air_shots', +e.target.value)} /><small>Voorbeeld: paintballset = 400</small></label>
+      <label>Extra shots/lucht<input type="number" min="0" value={p.extra_air_shots || 0} onChange={e => field('extra_air_shots', +e.target.value)} /><small>Voorbeeld: vulstation = 8000</small></label>
+    </div>
 
     <h3>Samenstelling uit items</h3>
     {parts.map((x,n) => <div className="rule-row" key={n}>
