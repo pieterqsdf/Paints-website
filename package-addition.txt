@@ -1,0 +1,1 @@
+Add this dependency to package.json dependencies: "pdf-lib": "^1.17.1"
