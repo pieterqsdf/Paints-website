@@ -1,2 +1,4 @@
-import {AUDIENCES} from '../lib/paintballIntelligence';
-export default function AudienceField({value,onChange,label='Doelgroep'}){return <label>{label}<select value={value||'paintball_volwassenen'} onChange={e=>onChange(e.target.value)}>{AUDIENCES.map(a=><option value={a.value} key={a.value}>{a.label}</option>)}</select></label>}
+import { AUDIENCES } from '../lib/paintballIntelligence';
+export default function AudienceField({ value, onChange, label = 'Categorie' }) {
+  return <label className="form-field"><span>{label}</span><select value={value || 'paintball_volwassenen'} onChange={(e) => onChange(e.target.value)}>{AUDIENCES.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label>;
+}
