@@ -39,12 +39,12 @@ export default function Products() {
       {products.map(p => <article className="entity" key={p.id}>
         {p.image_small_url && <img className="admin-product-image" src={p.image_small_url} alt="" />}
         <div>
-          <small>{p.sku} · {categories.find(c => c[0] === p.public_category)?.[1] || 'Geen categorie'}</small>
+          <small>{p.sku} Â· {categories.find(c => c[0] === p.public_category)?.[1] || 'Geen categorie'}</small>
           <h2>{p.name}</h2>
           <p>{p.short_description || p.description || 'Geen korte omschrijving.'}</p>
         </div>
-        <ul>{(p.product_items || []).map(pi => <li key={pi.item_id}>{pi.quantity} × {items.find(i => i.id === pi.item_id)?.name || 'Item'}</li>)}</ul>
-        <footer><b>€ {(+p.unit_price).toFixed(2)}</b><span><button className="link" onClick={() => setEdit({product:{...p}, parts:[...(p.product_items||[])]})}>Bewerk</button><button className="danger-link" onClick={() => deleteProduct(p.id)}>Wis</button></span></footer>
+        <ul>{(p.product_items || []).map(pi => <li key={pi.item_id}>{pi.quantity} Ã— {items.find(i => i.id === pi.item_id)?.name || 'Item'}</li>)}</ul>
+        <footer><b>â‚¬ {(+p.unit_price).toFixed(2)}</b><span><button className="link" onClick={() => setEdit({product:{...p}, parts:[...(p.product_items||[])]})}>Bewerk</button><button className="danger-link" onClick={() => deleteProduct(p.id)}>Wis</button></span></footer>
       </article>)}
     </div>
     {edit && <ProductForm state={edit} items={items} close={() => setEdit(null)} save={save} />}
@@ -60,7 +60,7 @@ function ProductForm({ state, items, close, save }) {
 
   async function submit(e) {
     e.preventDefault();
-    if (!parts.length) { setErr('Voeg minstens één item toe aan het product.'); return; }
+    if (!parts.length) { setErr('Voeg minstens Ã©Ã©n item toe aan het product.'); return; }
     setBusy(true); setErr('');
     try { await save(p, parts); } catch(e) { setErr(e.message || 'Opslaan mislukt.'); }
     finally { setBusy(false); }
@@ -77,7 +77,7 @@ function ProductForm({ state, items, close, save }) {
     </div>
     <div className="three">
       <label>Categorie<select value={p.public_category || 'sets'} onChange={e => field('public_category',e.target.value)}>{categories.map(c => <option value={c[0]} key={c[0]}>{c[1]}</option>)}</select></label>
-      <label>Prijs (€)<input type="number" min="0" step=".01" value={p.unit_price} onChange={e => field('unit_price', +e.target.value)} /></label>
+      <label>Prijs (â‚¬)<input type="number" min="0" step=".01" value={p.unit_price} onChange={e => field('unit_price', +e.target.value)} /></label>
       <label>Sorteervolgorde<input type="number" value={p.sort_order ?? 100} onChange={e => field('sort_order', +e.target.value)} /></label>
     </div>
     <div className="checkbox-row"><label><input type="checkbox" checked={p.active !== false} onChange={e=>field('active',e.target.checked)}/> Actief</label><label><input type="checkbox" checked={p.show_public !== false} onChange={e=>field('show_public',e.target.checked)}/> Toon publiek</label></div>
@@ -105,10 +105,10 @@ function ProductForm({ state, items, close, save }) {
         <option value="">Kies item</option>{items.map(i => <option value={i.id} key={i.id}>{i.name}</option>)}
       </select>
       <input required type="number" min=".01" step=".01" value={x.quantity} onChange={e => setParts(parts.map((v,i)=>i===n?{...v,quantity:e.target.value}:v))}/>
-      <button type="button" onClick={() => setParts(parts.filter((_,i)=>i!==n))}>×</button>
+      <button type="button" onClick={() => setParts(parts.filter((_,i)=>i!==n))}>Ã—</button>
     </div>)}
     <button type="button" className="secondary" onClick={() => setParts([...parts,{item_id:items[0]?.id||'',quantity:1}])}>+ Item toevoegen</button>
 
-    <div className="actions"><button type="button" onClick={close}>Annuleer</button><button className="primary" disabled={busy}>{busy?'Opslaan…':'Opslaan'}</button></div>
+    <div className="actions"><button type="button" onClick={close}>Annuleer</button><button className="primary" disabled={busy}>{busy?'Opslaanâ€¦':'Opslaan'}</button></div>
   </form></div>;
 }

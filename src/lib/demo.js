@@ -10,7 +10,7 @@ export const demoItems=[
 {id:'i9',name:'Vulstation',sku:'PB-FILL',stock_type:'rental',stock_quantity:4,blocked_quantity:0,reorder_level:0,unit:'stuk',active:true},
 ];
 export const demoProducts=[
-{id:'p1',name:'Paintballset',sku:'PROD-SET',description:'Volledige set voor één speler',unit_price:26,active:true,product_items:[{item_id:'i1',quantity:1},{item_id:'i2',quantity:1},{item_id:'i3',quantity:1},{item_id:'i4',quantity:1},{item_id:'i5',quantity:1}]},
+{id:'p1',name:'Paintballset',sku:'PROD-SET',description:'Volledige set voor Ã©Ã©n speler',unit_price:26,active:true,product_items:[{item_id:'i1',quantity:1},{item_id:'i2',quantity:1},{item_id:'i3',quantity:1},{item_id:'i4',quantity:1},{item_id:'i5',quantity:1}]},
 {id:'p2',name:'Reserve paintballset',sku:'PROD-RES',description:'Reservemateriaal, niet afzonderlijk verkocht',unit_price:0,active:true,product_items:[{item_id:'i1',quantity:1},{item_id:'i2',quantity:1},{item_id:'i3',quantity:1},{item_id:'i4',quantity:1},{item_id:'i5',quantity:1}]},
 {id:'p3',name:'Doos paintballs',sku:'PROD-PAINT',description:'Verbruiksdoos paintballs',unit_price:42,active:true,product_items:[{item_id:'i6',quantity:1}]},
 {id:'p4',name:'Luchtbunker',sku:'PROD-BUNKER',description:'Opblaasbare bunker',unit_price:18,active:true,product_items:[{item_id:'i7',quantity:1}]},
